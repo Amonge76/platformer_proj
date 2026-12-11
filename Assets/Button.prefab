@@ -121,7 +121,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 7682847294822148532}
         m_TargetAssemblyTypeName: 
         m_MethodName: 
         m_Mode: 1
@@ -152,3 +152,5 @@ MonoBehaviour:
   _duration: 0.2
   _clickDuration: 2
   _image: {fileID: 4671227456011164095}
+  _clickSprite: {fileID: 0}
+  _normalSprite: {fileID: 0}

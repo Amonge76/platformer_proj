@@ -69,12 +69,9 @@ public class PlayersInputMng : MonoBehaviour
     {
         if (context.started)
         {
-            _inet.TriggerAttack(true);
+            _inet.TriggerAttack();
         }
-        if (context.canceled)
-        {
-            _inet.TriggerAttack(false);
-        }
+        
     }
 
     public void TryInteract(InputAction.CallbackContext context)
@@ -85,11 +82,11 @@ public class PlayersInputMng : MonoBehaviour
         } 
     }
 
-    public void OnPause(InputAction.CallbackContext context)
+    public void OnEscape(InputAction.CallbackContext context)
     {
        if (context.started)
         {
-            _inet.TriggerPause();
+            _inet.TriggerEscape();
         } 
     }
 

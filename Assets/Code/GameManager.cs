@@ -31,10 +31,22 @@ public class GameManager : MonoBehaviour
 
         _inputMng.Init(_inet);
         _inet._onGameStateRequest += OnStateRequest;
+        _inet._onEscape += PauseRequest;
 
         OnStateRequest(GameState.MainMenu);
     }
 
+    public void PauseRequest()
+    {
+        if (_gameState == GameState.Playing)
+        {
+            OnStateRequest(GameState.Paused);
+        }
+        else if (_gameState == GameState.Paused)
+        {
+            OnStateRequest(GameState.Playing);
+        }
+    }
     private void OnStateRequest(GameState state)
     {
         if(_gameState == state) return;
@@ -51,6 +63,7 @@ public class GameManager : MonoBehaviour
 
             case GameState.Paused:
             if(_gameState == GameState.GameOver || _gameState == GameState.MainMenu) return;
+            else PauseRequest();
             break;
 
             case GameState.GameOver:
@@ -66,6 +79,7 @@ public class GameManager : MonoBehaviour
     {
         SceneManager.LoadScene(sceneName);
     }
+
 
 
 }

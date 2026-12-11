@@ -9,10 +9,10 @@ public class EventBus : MonoBehaviour
     public event Action<Vector2> _onLookCallBack;
     public event Action _onDance;
     public event Action _onJump;
-    public event Action _onPause;
+    public event Action _onEscape;
     public event Action _onInteract;
     public event Action<bool> _onSprint;
-    public event Action<bool> _onAttack;
+    public event Action _onAttack;
     public event Action<ButtonType> _onButtonClick;
     public event Action<GameState> _onGameStateChanged;
     public event Action<GameState> _onGameStateRequest;
@@ -37,9 +37,9 @@ public class EventBus : MonoBehaviour
         _onDance?.Invoke();
     }
 
-    public void TriggerAttack(bool andrey)
+    public void TriggerAttack()
     {
-        _onAttack?.Invoke(andrey);
+        _onAttack?.Invoke();
     }
 
      public void TriggerSprint(bool danaya)
@@ -65,12 +65,12 @@ public class EventBus : MonoBehaviour
 
     public void TriggerInteract()
     {
-        _onPause?.Invoke();
+        _onInteract?.Invoke();
     }
 
-    public void TriggerPause()
+    public void TriggerEscape()
     {
-        _onPause?.Invoke();
+        _onEscape?.Invoke();
     }
 
 }

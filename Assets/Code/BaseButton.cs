@@ -27,7 +27,10 @@ public class BaseButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     private void OnEnable()
     {
         _eventBus = GameManager.Instance.Inet;
-        _button.onClick.AddListener(OnClick);
+        if (_button != null)
+        {
+            _button.onClick.AddListener(OnClick);
+        }
         
     }
 
@@ -55,8 +58,8 @@ public class BaseButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
                         .SetLink(gameObject)
                         .Append(_buttonRect.DOScale(0f, _duration))
                        //.OnStart(() => {Debug.Log("fixed allllll error");})
-                        .Append(_buttonRect.DORotate(new UnityEngine.Vector3(0,0,-360), _clickDuration, RotateMode.FastBeyond360).SetEase(Ease.InSine))
-                        .Join(_image.DOFade(0.2f, _clickDuration))
+                        //.Append(_buttonRect.DORotate(new UnityEngine.Vector3(0,0,-360), _clickDuration, RotateMode.FastBeyond360).SetEase(Ease.InSine))
+                        //.Join(_image.DOFade(0.2f, _clickDuration))
                         .OnComplete(() => {SendPayload();});
     }
 
