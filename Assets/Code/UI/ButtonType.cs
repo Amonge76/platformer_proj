@@ -6,4 +6,5 @@ public enum ButtonType
     Exit,
     MainMunu,
     Setting,
+    Resume,
 }

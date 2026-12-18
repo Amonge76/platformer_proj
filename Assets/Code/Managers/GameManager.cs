@@ -38,7 +38,7 @@ public class GameManager : MonoBehaviour
 
     public void PauseRequest()
     {
-        if (_gameState == GameState.Playing)
+        if (_gameState == GameState.Game || _gameState == GameState.Playing)
         {
             OnStateRequest(GameState.Paused);
         }
@@ -46,6 +46,12 @@ public class GameManager : MonoBehaviour
         {
             OnStateRequest(GameState.Playing);
         }
+        Debug.Log("puseR");
+    }
+
+    private void ChangeGameState(float time)
+    {
+        Time.timeScale = time;
     }
     private void OnStateRequest(GameState state)
     {
@@ -53,7 +59,9 @@ public class GameManager : MonoBehaviour
 
         switch(state)
         {
-            case GameState.Playing:
+            case GameState.Game:
+            ChangeGameState(1f);
+            //state
             LoadToScene(SceneList._gameScene);
             break;
 
@@ -63,11 +71,17 @@ public class GameManager : MonoBehaviour
 
             case GameState.Paused:
             if(_gameState == GameState.GameOver || _gameState == GameState.MainMenu) return;
-            else PauseRequest();
+            ChangeGameState(0);
+             Debug.Log("pausestate");
+            // stack overflow
+            break;
+
+            case GameState.Playing:
+            if(_gameState == GameState.GameOver || _gameState == GameState.MainMenu) return;
+            ChangeGameState(1);
             break;
 
             case GameState.GameOver:
-            
             break;
 
         }
@@ -86,9 +100,11 @@ public class GameManager : MonoBehaviour
 
 public enum GameState
 {
+    Game,
     Playing,
     Paused,
     MainMenu,
+    Inventory,
     GameOver,
     System,
 

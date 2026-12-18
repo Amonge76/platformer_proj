@@ -12,6 +12,7 @@ public class UIManager : MonoBehaviour
         _inet = Inet;
         _inet._onButtonClick += OnUiButton;
         _inet._onGameStateRequest += OnGameStateChanged;
+        _inet._onInventory += OnInventoryRequest;
     }
 
     private void OnUiButton(ButtonType button)
@@ -19,7 +20,7 @@ public class UIManager : MonoBehaviour
         switch(button)
         {
             case ButtonType.Start:
-            _inet.RequestGameState(GameState.Playing);
+            _inet.RequestGameState(GameState.Game);
             break;
 
             case ButtonType.MainMunu:
@@ -28,10 +29,16 @@ public class UIManager : MonoBehaviour
 
             case ButtonType.Exit:
             Application.Quit();
+            // STACK OVERFLOW
+            // CREASHß
             break;
 
             case ButtonType.Setting:
             //
+            break;
+
+            case ButtonType.Resume:
+            _inet.TriggerEscape();
             break;
         }
     }
@@ -58,9 +65,10 @@ public class UIManager : MonoBehaviour
             break;
         }
         CurrentState = newState;
+        _inet.NotifyUIGameState(newState);
     }
 
-    private void Oestroy()
+    private void OnDestroy()
     {
         if(_inet != null)
         {
@@ -72,7 +80,7 @@ public class UIManager : MonoBehaviour
     {
         switch(newState)
         {
-            case GameState.Playing:
+            case GameState.Game:
             ChangeState(UiState.Playing);
             break;
 
@@ -84,9 +92,25 @@ public class UIManager : MonoBehaviour
             ChangeState(UiState.Pause);
             break;
 
+            case GameState.Inventory:
+            ChangeState(UiState.Inventory);
+            break;
+
             case GameState.GameOver:
             ChangeState(UiState.GameOver);
             break;
+        }
+    }
+
+    private void OnInventoryRequest()
+    {
+        if (CurrentState == UiState.Inventory)
+        {
+            ChangeState(UiState.Playing);
+        }
+        else
+        {
+           ChangeState(UiState.Inventory); 
         }
     }
 
@@ -100,6 +124,7 @@ public enum UiState
     MainMenu,
     Playing,
     Pause,
+    Inventory,
     GameOver,
 
 }

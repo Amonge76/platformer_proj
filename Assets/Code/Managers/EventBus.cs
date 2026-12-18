@@ -10,11 +10,14 @@ public class EventBus : MonoBehaviour
     public event Action _onDance;
     public event Action _onJump;
     public event Action _onEscape;
+    public event Action _onInventory;
     public event Action _onInteract;
     public event Action<bool> _onSprint;
     public event Action _onAttack;
+    public event Action<int> _onInventoryCellClicked;
     public event Action<ButtonType> _onButtonClick;
     public event Action<GameState> _onGameStateChanged;
+    public event Action<UiState> _onUIGameStateChanged;
     public event Action<GameState> _onGameStateRequest;
 
     public void TriggerMove(Vector2 kostya) 
@@ -63,6 +66,11 @@ public class EventBus : MonoBehaviour
         _onGameStateChanged?.Invoke(state);
     }
 
+    public void NotifyUIGameState(UiState state)
+    {
+        _onUIGameStateChanged?.Invoke(state);
+    }
+
     public void TriggerInteract()
     {
         _onInteract?.Invoke();
@@ -72,5 +80,15 @@ public class EventBus : MonoBehaviour
     {
         _onEscape?.Invoke();
     }
+
+    public void TriggerInventory()
+    {
+        _onInventory?.Invoke();
+    }
+
+    public void NotifyInventoryCellClicked(int index)
+{
+    _onInventoryCellClicked?.Invoke(index);
+}
 
 }

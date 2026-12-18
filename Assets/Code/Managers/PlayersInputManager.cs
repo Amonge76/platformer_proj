@@ -90,6 +90,14 @@ public class PlayersInputMng : MonoBehaviour
         } 
     }
 
+    public void OnInventory(InputAction.CallbackContext context)
+    {
+       if (context.started)
+        {
+            _inet.TriggerInventory();
+        } 
+    }
+
 
   
 }
